@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detection System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+
+        input, textarea {
+            width: 60%;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+
+        button {
+            padding: 12px 25px;
+            background: #22c55e;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .safe { background: #166534; }
+        .suspicious { background: # 92400e; }
+        .phishing { background: #7f1d1d; }
+
+
+        u1 {
+            text-align: left;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔐 Phishing Detection System </h1>
+
+<form method="POST">
+    <input type="text" name="url" placeholder="Enter URL (optional)">
+    <br>
+    <textarea name="message" placeholder="paste email or message here"></textarea>
+    <br>
+    <button type="submit">Analyze</button>
+</form>
+
+{% if result %}
+<div class="result
+    {% if result.status == 'SAFE' %}safe
+    {% elif result.status == 'SUSPICIOUS' %}suspicious
+    {% else %}phishing
+    {% endif %}
+">
+
+    <h2>Status: {{ result.status }}</h2>
+    <p>Risk Score: {{ result.score }}</p>
+
+    <h3>Reasons:</h3>
+    <ul>
+        {% for reason in result.reasons %}
+            <li>{{ reason }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>🛡️ Recommendations:</h3>
+    <u1>
+        {% for tip in result.advice %}
+            <li>{{ tip | safe }}</li>
+        {% endfor %}
+    </u1>
+</div>
+{% endif %}
+
+</body>
+</html>
+
